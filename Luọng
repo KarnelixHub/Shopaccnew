@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Acc Roblox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .shop-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .shop-header h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+        }
+
+        .shop-header h1 span {
+            color: #00d4ff;
+        }
+
+        .shop-header p {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .product-card .icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .product-card h2 {
+            color: #fff;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .product-card .subtitle {
+            color: #aaa;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .product-card .price {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #00d4ff;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .product-card .price span {
+            font-size: 1rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #00d4ff, #0072ff);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 114, 255, 0.4);
+        }
+
+        .btn-buy:active {
+            transform: scale(0.98);
+        }
+
+        .account-display {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+            border: 2px solid #00d4ff;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .account-display.show {
+            display: block;
+        }
+
+        .account-display h3 {
+            color: #00d4ff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .account-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .account-info .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .account-info .row:last-child {
+            border-bottom: none;
+        }
+
+        .account-info .label {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .account-info .value {
+            color: #fff;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .account-info .value.username {
+            color: #00d4ff;
+        }
+
+        .account-info .value.password {
+            color: #ff6b6b;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 212, 255, 0.9);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: slideUp 0.5s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            .shop-header h1 {
+                font-size: 1.8rem;
+            }
+            .product-card .price {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="shop-header">
+            <h1>🎮 <span>Shop</span> Acc</h1>
+            <p>Mua tài khoản Roblox chất lượng cao</p>
+        </div>
+
+        <div class="product-card">
+            <div class="icon">👾</div>
+            <h2>Acc Roblox Premium</h2>
+            <div class="subtitle">
+                <span class="status-badge">✅ Còn hàng</span>
+            </div>
+            <div class="price">50.000đ <span>/ tài khoản</span></div>
+
+            <button class="btn-buy" onclick="purchaseAccount()">
+                💳 Thanh toán ngay
+            </button>
+        </div>
+
+        <!-- Hiển thị thông tin tài khoản sau khi mua -->
+        <div class="account-display" id="accountDisplay">
+            <h3>🎉 Chúc mừng bạn đã mua thành công!</h3>
+            <div class="account-info">
+                <div class="row">
+                    <span class="label">👤 Tên tài khoản</span>
+                    <span class="value username" id="username">thitkhoca</span>
+                    <button class="copy-btn" onclick="copyText('thitkhoca')">📋 Sao chép</button>
+                </div>
+                <div class="row">
+                    <span class="label">🔑 Mật khẩu</span>
+                    <span class="value password" id="password">luongdeptrai</span>
+                    <button class="copy-btn" onclick="copyText('luongdeptrai')">📋 Sao chép</button>
+                </div>
+                <div class="row" style="justify-content: center; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px;">
+                    <span style="color: #888; font-size: 0.9rem;">⚠️ Vui lòng đổi mật khẩu sau khi đăng nhập</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Hàm mua tài khoản
+        function purchaseAccount() {
+            // Lấy phần tử hiển thị tài khoản
+            const display = document.getElementById('accountDisplay');
+
+            // Hiển thị thông tin tài khoản với hiệu ứng
+            display.classList.add('show');
+
+            // Cuộn đến phần hiển thị tài khoản
+            display.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Hiển thị thông báo thành công
+            showToast('✅ Thanh toán thành công! Tài khoản đã được gửi đến bạn.');
+        }
+
+        // Hàm sao chép văn bản
+        function copyText(text) {
+            // Tạo element tạm để copy
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            // Hiển thị thông báo
+            showToast('📋 Đã sao chép: ' + text);
+        }
+
+        // Hàm hiển thị toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            // Tự động ẩn sau 3 giây
+            clearTimeout(toast.timeout);
+            toast.timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Hàm xử lý click vào nút copy (thêm sự kiện cho các nút copy được tạo động)
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('copy-btn')) {
+                // Đã xử lý trong hàm copyText
+            }
+        });
+    </script>
+
+</body>
+</html>
